@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  agent:
+    build: .
+    container_name: iran-intel-agent
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Persist database and session files across restarts
+      - ./data:/app/data
+    environment:
+      - PYTHONPATH=/app/src
+      - DATABASE_URL=sqlite+aiosqlite:///data/intel.db
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
